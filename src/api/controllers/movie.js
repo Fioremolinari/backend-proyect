@@ -1,4 +1,5 @@
 
+const { deleteFile } = require('../../utils/deletefile');
 const Movie = require('../models/movie')
 
 
@@ -14,9 +15,15 @@ const getMovies = async (req, res, next) => {
 }
 
 
-const postMovies = async (req, res, next) => {
+const postMovies = async (req, res) => {
     try {
         const newMovie = new Movie(req.body);
+
+        if (req.file) {
+            newMovie.imagen = req.file.path
+        }
+
+
         const movieSaved = await newMovie.save();
         return res.status(201).json(movieSaved);
     } catch (error) {
@@ -25,21 +32,6 @@ const postMovies = async (req, res, next) => {
     }
 }
 
-// necesito id unico para identificar la que quiero borrar o modificar
-// const updateMovies = async (req, res, next) => {
-//     try {
-//         const {id} = req.params;
-        
-//         const newMovie = new Movie(req.body);
-
-//         newMovie_id = id;
-//         const movieUpdate = await Movie.findByIdAndUpdate(id, newMovie, {returnDocument: 'after'});
-//         return res.status(200).json(movieUpdate)
-//     } catch (error) {
-//         console.log(error);
-//         return res.status(400).json("error")
-//     }
-// }
 
 const updateMovies = async (req, res, next) => {
   try {
@@ -51,8 +43,8 @@ const updateMovies = async (req, res, next) => {
 
     const movieUpdate = await Movie.findByIdAndUpdate(
       id,
-      req.body,               // <--- aquí solo el objeto con los campos a actualizar
-      { returnDocument: 'after' } // devuelve el documento actualizado
+      req.body,               
+      { returnDocument: 'after' }
     );
 
     if (!movieUpdate) {
@@ -67,11 +59,14 @@ const updateMovies = async (req, res, next) => {
 };
 
 
-const delateMovies = async (req, res, next) => {
+const deleteMovies = async (req, res, next) => {
     try {
         const {id} = req.params;
         
         const movieDelate = await Movie.findByIdAndDelate(id);
+
+        deleteFile(movieDelate.imagen);
+
         return res.status(200).json({
             message: "Elemento eliminado",
             elemento: movieDelate
@@ -85,5 +80,5 @@ module.exports = {
     getMovies,
     postMovies,
     updateMovies,
-    delateMovies,
+    deleteMovies,
 }

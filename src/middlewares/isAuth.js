@@ -1,4 +1,4 @@
-const { findById } = require("../api/models/movie");
+const User = require("../api/models/user");
 const { verifyJWT } = require("../utils/jwt");
 
 
@@ -10,7 +10,7 @@ const isAuth = async (req, res, next) => {
        //console.log (token);
        const {id} = verifyJWT(token)
 
-       const user = await findById(id);
+       const user = await User.findById(id);
        user.password = null;
        req.user = user;
 

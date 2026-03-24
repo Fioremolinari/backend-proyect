@@ -9,9 +9,16 @@ const userSchema = new mongoose.Schema(
     password: {
       type: String,
       trim: true,
-      required: true,
+      required: true,   
       minlength: [8, 'Contraseña con 8 caracteres como mínimo'],
     },
+    photo: { type: String },
+    role: {
+      type: String,
+      enum: ["user", "Admin"],
+      default: "user"
+    },
+    favoriteMovies: [{type: mongoose.Schema.Types.ObjectId, ref: "movies", default: []}]
   },
   {
     timestamps: true,
@@ -20,7 +27,7 @@ const userSchema = new mongoose.Schema(
 
  userSchema.pre('save', function (next) {
      this.password = bcrypt.hashSync(this.password, 10)
-     next()
+     
 })
 
 const User = mongoose.model('users', userSchema, 'users');

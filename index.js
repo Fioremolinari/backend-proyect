@@ -2,7 +2,8 @@ require('dotenv').config();
 const express = require("express");
 const { connectDB } = require('./src/config/bd');
 const moviesRoutes = require('./src/api/routes/movie');
-const userRoutes = require('./src/api/routes/user')
+const userRoutes = require('./src/api/routes/user');
+const { connectCloudinary } = require('./src/config/cloudinary');
 
 
 
@@ -10,6 +11,7 @@ const userRoutes = require('./src/api/routes/user')
 const app = express();
 
 connectDB();
+connectCloudinary();
 
 //linea para configurar que mi servidor sea capaz de recoger en formato JSON
 app.use(express.json());
